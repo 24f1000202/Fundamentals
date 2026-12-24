@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--html5 page -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- makes page fit mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Joiner Registration</title>
+  <!-- bootstrap 3 css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+  <!-- my css comes after so it can override bootstrap -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- html5 semantic tag -->
+  <header><h1>New Joiner Registration</h1></header>
+
+  <!-- main content inside bootstrap container -->
+  <main class="container">
+    <!-- bootstrap grid system -->
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2">
+        <!-- bootstrap alert hidden at first -->
+        <div id="success" class="alert alert-success hidden"></div>
+
+        <!-- html form and novalidate so js handles the errors -->
+        <form id="registerForm" novalidate>
+          <!-- fieldset and legend group related fields -->
+          <fieldset>
+            <legend>Personal details</legend>
+            <div class="form-group">
+              <!-- text input with placeholder maxlength autofocus required -->
+              <label for="fullName">Full name</label>
+              <input type="text" class="form-control" id="fullName" name="fullName" placeholder="e.g. Asha Patil" maxlength="40" autofocus required>
+            </div>
+            <div class="form-group">
+              <!-- email input type -->
+              <label for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="form-group">
+              <!-- tel input with pattern attribute -->
+              <label for="phone">Mobile number</label>
+              <input type="tel" class="form-control" id="phone" name="phone" maxlength="10" pattern="[6-9][0-9]{9}" required>
+            </div>
+            <div class="form-group">
+              <!-- date input -->
+              <label for="dob">Date of birth</label>
+              <input type="date" class="form-control" id="dob" name="dob" required>
+            </div>
+            <div class="form-group">
+              <!-- radio buttons with same name so only one is picked -->
+              <label>Gender</label><br>
+              <label class="radio-inline"><input type="radio" name="gender" value="Female"> Female</label>
+              <label class="radio-inline"><input type="radio" name="gender" value="Male"> Male</label>
+              <label class="radio-inline"><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Education</legend>
+            <div class="form-group">
+              <!-- select dropdown -->
+              <label for="degree">Degree</label>
+              <select class="form-control" id="degree" name="degree" required>
+                <option value="">Select one</option>
+                <option>B.E. / B.Tech</option>
+                <option>BCA / MCA</option>
+                <option>B.Sc / M.Sc</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <!-- number input with min and max -->
+              <label for="year">Passing year</label>
+              <input type="number" class="form-control" id="year" name="year" min="2020" max="2027" required>
+            </div>
+            <div class="form-group">
+              <!-- datalist gives suggestions while typing -->
+              <label for="city">City</label>
+              <input type="text" class="form-control" id="city" name="city" list="cities">
+              <datalist id="cities">
+                <option value="Mumbai"><option value="Pune"><option value="Bengaluru">
+              </datalist>
+            </div>
+            <div class="form-group">
+              <!-- file input that accepts pdf -->
+              <label for="resume">Resume (PDF, optional)</label>
+              <input type="file" id="resume" name="resume" accept=".pdf">
+            </div>
+            <div class="form-group">
+              <!-- textarea for longer text -->
+              <label for="about">About you</label>
+              <textarea class="form-control" id="about" name="about" rows="3" maxlength="200"></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Account</legend>
+            <div class="form-group">
+              <!-- password input hides the text -->
+              <label for="password">Password</label>
+              <input type="password" class="form-control" id="password" name="password" placeholder="8+ characters, letters and numbers" required>
+            </div>
+            <div class="form-group">
+              <label for="confirm">Confirm password</label>
+              <input type="password" class="form-control" id="confirm" name="confirm" required>
+            </div>
+            <div class="form-group">
+              <!-- checkbox -->
+              <label><input type="checkbox" id="terms" name="terms"> I confirm these details are correct</label>
+            </div>
+          </fieldset>
+
+          <!-- submit and reset buttons -->
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="reset" class="btn btn-default">Clear</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>ISS Assignment: Client Side Programming</footer>
+  <!-- js loaded at end so the form already exists -->
+  <script src="script.js"></script>
+</body>
+</html>

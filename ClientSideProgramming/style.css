@@ -1,0 +1,32 @@
+/* element selector */
+body { background: #eef3f7; }
+
+/* background colour text alignment and spacing */
+header {
+  background: #174a6e;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+footer { text-align: center; padding: 20px; color: #555; }
+
+/* id selector and box model */
+#registerForm {
+  background: white;
+  padding: 25px;
+  border: 1px solid #ccd8e0;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+legend { color: #174a6e; }
+
+/* pseudo class for the active field */
+.form-control:focus { border-color: #174a6e; }
+
+/* class selector for error text */
+.error { display: block; color: #b3261e; font-size: 13px; }
+/* descendant selector for red border */
+.invalid .form-control { border-color: #b3261e; }
