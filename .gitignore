@@ -3,6 +3,19 @@ __pycache__/
 .DS_Store
 *.class
 *.jar
-*.txt
 out/
 clean.tmp
+
+# Maven and Eclipse build output
+target/
+build/
+*.war
+
+# Eclipse settings
+.project
+.classpath
+.settings/
+
+# Logs and secrets
+*.log
+.env
