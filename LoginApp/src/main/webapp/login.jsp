@@ -1,3 +1,4 @@
+<%-- show the login form and any error from the server --%>
 <h2>Login</h2>
 <p style="color:red">${error}</p>
 <form action="login" method="post" onsubmit="return validateForm(this)">

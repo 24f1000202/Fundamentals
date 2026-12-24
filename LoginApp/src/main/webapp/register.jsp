@@ -1,3 +1,4 @@
+<%-- let a new user enter a username and password --%>
 <h2>Register</h2>
 <p style="color:red">${error}</p>
 <form action="register" method="post" onsubmit="return validateForm(this)">

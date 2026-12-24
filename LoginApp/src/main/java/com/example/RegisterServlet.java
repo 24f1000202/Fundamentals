@@ -16,11 +16,13 @@ public class RegisterServlet extends HttpServlet {
         String password = req.getParameter("password");
         String error = null;
 
+        // check the basic username and password rules
         if (username == null || !username.matches("[A-Za-z0-9_]{3,20}")
                 || password == null || password.length() < 6) {
             error = "Invalid username or password format";
         } else {
             try {
+                // hash the password before saving it
                 if (!users.addUser(username, PasswordUtil.hash(password))) error = "Username already taken";
             } catch (java.sql.SQLException e) {
                 throw new ServletException(e);

@@ -7,6 +7,7 @@ import javax.crypto.spec.PBEKeySpec;
 
 public class PasswordUtil {
     public static String hash(String password) {
+        // use a different salt for each password
         byte[] salt = new byte[16];
         new SecureRandom().nextBytes(salt);
         Base64.Encoder b64 = Base64.getEncoder();
@@ -14,9 +15,11 @@ public class PasswordUtil {
     }
 
     public static boolean matches(String password, String stored) {
+        // stored passwords contain the salt and the hash, separated by a colon
         String[] parts = stored.split(":");
         if (parts.length != 2) return false;
         Base64.Decoder b64 = Base64.getDecoder();
+        // compare in a timing-safe way
         return MessageDigest.isEqual(b64.decode(parts[1]), derive(password, b64.decode(parts[0])));
     }
 

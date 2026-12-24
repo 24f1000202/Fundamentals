@@ -7,6 +7,7 @@
 <title>Hello World</title>
 </head>
 <body>
+<%-- simple jsp page that prints a hello world message --%>
 <t1>Hello world</t1>
 
 </body>

@@ -7,6 +7,7 @@ public class UserDao {
 
     private Connection connect() throws SQLException {
         try {
+            // make sure the mysql jdbc driver is available
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
             throw new SQLException("MySQL driver missing", e);
@@ -14,7 +15,7 @@ public class UserDao {
         return DriverManager.getConnection(URL, "root", System.getenv("DB_PASSWORD"));
     }
 
-    // returns false if the username is taken
+    // returns false if the username is already taken
     public boolean addUser(String username, String password) throws SQLException {
         String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
         try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {

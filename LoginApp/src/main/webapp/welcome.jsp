@@ -1,5 +1,7 @@
 <%
+  // prevent browsers from keeping this private page cached
   response.setHeader("Cache-Control", "no-store");
+  // send users to login if they do not have a session
   if (session.getAttribute("user") == null) {
     response.sendRedirect("login.jsp");
     return;
